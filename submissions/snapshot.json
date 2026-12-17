@@ -3,16 +3,16 @@
   "content_id": "oop-python",
   "content_version": "1.0.0",
   "course_commit": "b16f5f599dca6e979ff3e2cce0c94661d670561f",
-  "generated_at": "2026-12-17T07:36:41Z",
+  "generated_at": "2026-12-17T07:36:59Z",
   "installation_id": "67701eff-4729-451c-a340-2446af750256",
   "integrity_flags": [],
-  "log_head_hash": "7e0693a8907c0ae2d24b735aa8c357e124862c5fb351c8592c23ba98cad91cae",
-  "log_head_seq": 33,
-  "previous_commit": "80e0fb8205b591650eace70c1a45253ea0a5b292",
-  "previous_snapshot_hash": "f5a40195cf94bf6d7f028d3ad69d20cf7ea8d223e0097cd082f0ffb8602a4914",
+  "log_head_hash": "42848071a7d16d546a943ccce69902591691b46424574fb2a96c7d6ec8d8eaf2",
+  "log_head_seq": 34,
+  "previous_commit": "e2cbd892d9b4c0769cca219896b856e436664230",
+  "previous_snapshot_hash": "218dd3cba2baf0a53c303b8249574c3c505942bd36176542e4b45fc2ed31c1e4",
   "sealed_count": 0,
   "sealed_head_sha256": null,
-  "snapshot_id": "00cfa50f-7238-4b65-9a9f-62de3a328f38",
+  "snapshot_id": "c81e4d1d-b60f-4816-81ab-4a2dad8a5791",
   "snapshot_schema_version": "1.0",
   "summary": {
     "achievements": [
@@ -265,9 +265,12 @@
           },
           {
             "activity_id": "m2-safe-account",
-            "attempts": 0,
-            "best_score": null,
-            "passed": false
+            "attempts": 1,
+            "best_score": {
+              "max": 2,
+              "score": 2
+            },
+            "passed": true
           },
           {
             "activity_id": "m2-temperature",
@@ -288,7 +291,7 @@
             "passed": true
           }
         ],
-        "activities_passed": 10,
+        "activities_passed": 11,
         "activities_total": 14,
         "best_assessment": null,
         "module_id": "m2-encapsulation"
@@ -698,7 +701,7 @@
         "module_id": "m6-advanced"
       }
     ],
-    "xp_total": 152
+    "xp_total": 159
   },
   "work_files": [
     "work/m1-classes-objects/m1-bank-account.py",
@@ -706,6 +709,7 @@
     "work/m1-classes-objects/m1-rectangle.py",
     "work/m2-encapsulation/m2-date.py",
     "work/m2-encapsulation/m2-fix-shared-list.py",
+    "work/m2-encapsulation/m2-safe-account.py",
     "work/m2-encapsulation/m2-temperature.py"
   ]
 }
