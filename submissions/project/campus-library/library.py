@@ -1,3 +1,7 @@
+from errors import LibraryError, NotAvailableError, LimitReachedError
+from loan import Loan
+
+
 class Library:
     def __init__(self, name):
         self.name = name
@@ -12,20 +16,35 @@ class Library:
                 return item
         return None
 
+    def lend(self, title, member):
+        item = self.find(title)
+
+        if item is None:
+            raise LibraryError(f"No book called {title}")
+
+        if not member.can_borrow():
+            raise LimitReachedError(
+                f"{member.name} has reached the limit of {member.max_books}"
+            )
+
+        if item.borrow() is False:
+            raise NotAvailableError(f"{title} is not available")
+
+        member.record(item)
+
+        return Loan(title, member.name, item.loan_days())
+
     def report(self):
-        result = [self.name]
-
+        result = self.name + ":"
         for item in self.items:
-            result.append(item.describe())
-            result.append(f"Loan period: {item.loan_days()} days")
-
-        return "\n".join(result)
+            result += "\n- " + item.describe() + ", " + str(item.loan_days()) + " days"
+        return result
 
     def __len__(self):
         return len(self.items)
 
     def __contains__(self, title):
-        return any(item.title == title for item in self.items)
+        return self.find(title) is not None
 
     def __iter__(self):
         return iter(self.items)
