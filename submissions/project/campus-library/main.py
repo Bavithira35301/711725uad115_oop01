@@ -24,7 +24,6 @@ for title in wanted:
     try:
         loan = library.lend(title, asha)
         print("Lent:", loan)
-
     except LibraryError as error:
         print(type(error).__name__ + ":", error)
 

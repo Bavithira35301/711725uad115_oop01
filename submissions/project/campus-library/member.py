@@ -8,8 +8,8 @@ class Member:
     def books(self):
         return self._books
 
-    def can_borrow(self):
-        return len(self._books) < self.limit
-
     def record(self, item):
         self._books.append(item)
+
+    def can_borrow(self):
+        return len(self._books) < self.limit

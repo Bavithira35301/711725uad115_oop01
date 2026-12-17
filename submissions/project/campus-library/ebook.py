@@ -1,15 +1,16 @@
 from item import Item
 
+
 class EBook(Item):
-    def __init__(self, title, author, days):
+    def __init__(self, title, author, size):
         super().__init__(title, author)
-        self.days = days
+        self.size = size
 
     def borrow(self):
         return True
 
     def loan_days(self):
-        return self.days
+        return 7
 
-    def describe(self):
-        return f"{self.title} by {self.author}"
+    def __repr__(self):
+        return f"EBook({self.title!r}, {self.author!r}, {self.size})"
